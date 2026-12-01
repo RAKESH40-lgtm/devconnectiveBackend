@@ -8,11 +8,17 @@ const { User } = require("./models/user");
 app.use(express.json());
 app.post("/signUp", async (req: Request, res: Response) => {
   try {
+    const checkKeysIncludes=["firstName","lastName","emailId","passWord","age","gender","photoUrl","aboutMe","skills" ]
+    const checkValidate = Object.keys(req.body).every(e=>checkKeysIncludes.includes(e))
+    if(!checkValidate){
+      res.status(401).send("Not other then defined keys can be added ")
+      return
+    }
     const userAdd = new User(req.body);
     await userAdd.save();
     res.send("User  created successfully");
   } catch (error) {
-    res.status(401).send("User not created ");
+    res.status(401).send(`User not created: ${error}`);
   }
 });
 
@@ -49,7 +55,12 @@ app.delete("/users", async (req: Request, res: Response) => {
 });
 app.patch("/users", async (req: Request, res: Response) => {
   try {
-    console.log(req?.body);
+     const checkKeysIncludes=["userId","photoUrl","aboutMe","skills" ]
+    const checkValidate = Object.keys(req.body).every(e=>checkKeysIncludes.includes(e))
+    if(!checkValidate){
+      res.status(401).send("Not other then defined keys can be added ")
+      return
+    }
     await User.findOneAndUpdate(
       { _id: req.body.userId },
       { ...req.body },
