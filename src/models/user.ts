@@ -48,8 +48,9 @@ const UserSchema = new Schema({
         }
       },
     },
+    default:"https://img.magnific.com/premium-vector/vector-flat-illustration-grayscale-avatar-user-profile-person-icon-gender-neutral-silhouette-profile-picture-suitable-social-media-profiles-icons-screensavers-as-templatex9xa_719432-2187.jpg?semt=ais_hybrid&w=740&q=80"
   },
-  aboutMe: { type: String, min: 0, max: 120 },
+  aboutMe: { type: String, min: 0, max: 120,default:"Hey there! I am using DevTinder."},
   skills: { type: [String] },
 });
 
