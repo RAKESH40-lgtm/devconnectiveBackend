@@ -1,19 +1,19 @@
-const adminAuth =(req,res,next)=>{
-    console.log("This is admin auth")
-    const token = "xyx"
-    if(token !== "xyx"){
-        res.status(401).send("Unauthorized")
-    }else{
-        next()
+const jwt = require("jsonwebtoken");
+const {User} =require("../models/user")
+const { uservalidator } = require("../utils/validate");
+const userAuth = async(req, res, next) => {
+  try {
+    const { Token } = req.cookies;
+    if (!uservalidator.isJWT(Token)) {
+      throw new Error("Invalid credentials please login");
     }
-}
-const userAuth =(req,res,next)=>{
-    const token = "xysx"
-    if(token !== "xyx"){
-        res.status(401).send("Unauthorized")
-    }else{
-        next()
-    }
-}
+    const { _id } = jwt.verify(Token, "DevTill2040@");
+    const findProfile = await User.findOne({ _id });
+    req.user=findProfile
+    next()
+  } catch (error) {
+    res.status(401).send(`Can't give further details : ${error}`);
+  }
+};
 
-module.exports ={adminAuth ,userAuth}
+module.exports = { userAuth };

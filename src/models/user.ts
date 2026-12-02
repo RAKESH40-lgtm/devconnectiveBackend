@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 const validator = require("validator");
-
+const jwtToken =require("jsonwebtoken")
 const { Schema } = mongoose;
 
 const UserSchema = new Schema({
@@ -54,6 +54,10 @@ const UserSchema = new Schema({
   skills: { type: [String] },
 });
 
+UserSchema.methods.getJWT=function(){
+ const token= jwtToken.sign({ _id: this._id }, "DevTill2040@")
+ return token
+}
 const User = mongoose.model("User", UserSchema);
 
 module.exports = { User };
