@@ -30,4 +30,19 @@ const signUpValidate = (data: any) => {
 
 };
 
-module.exports ={signUpValidate ,uservalidator}
+const profileRequestValidate =(data)=>{
+  const checkKeysIncludes = [
+    "firstName",
+    "lastName",
+    "age",
+    "gender",
+    "photoUrl",
+    "aboutMe",
+    "skills",
+  ];
+  const checkValidate = Object.keys(data).every((e) =>
+    checkKeysIncludes.includes(e),
+  );
+  return checkValidate
+}
+module.exports ={signUpValidate ,uservalidator ,profileRequestValidate}
